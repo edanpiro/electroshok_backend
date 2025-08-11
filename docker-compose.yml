@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: electroshok_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: electroshok
+      MYSQL_USER: electroshok_user
+      MYSQL_PASSWORD: electroshok_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./electroshok_backend/src/data/database_creation.sql:/opt/mysql-db.sql
+    networks:
+      - electroshok_network
+
+volumes:
+  mysql_data:
+
+networks:
+  electroshok_network:
+    driver: bridge
